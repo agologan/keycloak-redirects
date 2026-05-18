@@ -27,3 +27,10 @@ loopback = false
 ```
 
 Note: Some managed clients may require `web origins` set to `+` (permit all valid redirect URIs) to avoid CORS issues.
+
+## Kubernetes TLS options
+
+- `SKIP_TLS_VERIFY=true` disables TLS certificate verification for Kubernetes API connections. Insecure; use only with trusted networks or test environments.
+- `DISABLE_X509_STRICT_VERIFICATION=true` disables strict X.509 validation for Kubernetes API connections, for compatibility with legacy root CAs.
+
+Both options default to `false`.
