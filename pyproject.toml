@@ -6,7 +6,7 @@ authors = [
     { name = "Alexandru Gologan", email = "agologan@users.noreply.github.com" }
 ]
 dependencies = [
-    "kubernetes>=30.0.0, <31.0.0",
+    "kubernetes>=36.0.0, <37.0.0",
     "python-keycloak>=5.3.1",
 ]
 readme = "README.md"
@@ -14,7 +14,7 @@ requires-python = ">= 3.12"
 
 [dependency-groups]
 dev = [
-    "kubernetes-stubs-elephant-fork>=30.0.0, <31.0.0",
+    "kubernetes-stubs-elephant-fork>=36.0.0, <37.0.0",
     "pytest>=8.3.4",
     "pytest-cov>=6.0.0",
     "ruff>=0.12.7",
