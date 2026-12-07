@@ -1,6 +1,7 @@
+import tomllib
+
 from services.keycloak import KeycloakService
 from services.kubernetes import KubernetesService
-import tomllib
 
 
 def main():

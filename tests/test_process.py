@@ -1,9 +1,15 @@
 from services.events import (
     EventProcessor,
-    NamespacedIngress as i,
-    KeycloakRealmClient as c,
-    KeycloakRealmClientRedirect as r,
     EventType,
+)
+from services.events import (
+    KeycloakRealmClient as c,
+)
+from services.events import (
+    KeycloakRealmClientRedirect as r,
+)
+from services.events import (
+    NamespacedIngress as i,
 )
 
 

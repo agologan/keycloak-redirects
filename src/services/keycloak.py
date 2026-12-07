@@ -1,7 +1,11 @@
-from .events import KeycloakRealmClient
-from keycloak import KeycloakAdmin, KeycloakGetError, KeycloakOpenIDConnection
-from utils.unwrap import unwrap
 import os
+import sys
+
+from keycloak import KeycloakAdmin, KeycloakGetError
+
+from utils.unwrap import unwrap
+
+from .events import KeycloakRealmClient
 
 
 class KeycloakService:
@@ -38,7 +42,7 @@ class KeycloakService:
                     self.client_map[realm][client["clientId"]] = client["id"]
             except KeycloakGetError as e:
                 print(f"Error fetching clients for realm {realm}: {e}")
-                exit(1)
+                sys.exit(1)
 
     def __update_client(self, realm: str, client_id: str, redirects: set[str]):
         self.change_realm(realm)

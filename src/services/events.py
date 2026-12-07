@@ -1,6 +1,8 @@
 from enum import StrEnum
-from kubernetes.client import V1Ingress
 from typing import NamedTuple
+
+from kubernetes.client import V1Ingress
+
 from utils.unwrap import unwrap
 
 
@@ -38,8 +40,9 @@ class KeycloakRealmClientRedirect(NamedTuple):
 
 
 class EventProcessor:
-    redirects: dict[KeycloakRealmClient, set[str]] = {}
-    ingresses: dict[NamespacedIngress, KeycloakRealmClientRedirect] = {}
+    def __init__(self):
+        self.redirects: dict[KeycloakRealmClient, set[str]] = {}
+        self.ingresses: dict[NamespacedIngress, KeycloakRealmClientRedirect] = {}
 
     def add_redirect(
         self, redirect: KeycloakRealmClientRedirect, ingress: NamespacedIngress
